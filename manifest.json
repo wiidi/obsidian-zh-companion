@@ -1,7 +1,7 @@
 {
   "id": "zh-companion",
   "name": "ZH Companion",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.4.0",
   "description": "沉浸式双语对照翻译更新日志与社区插件市场/README，默认免费通道，支持切换 OpenAI 兼容大模型 API. Bilingual Chinese translator for Release Notes and Community Plugins.",
   "author": "wiidi",
