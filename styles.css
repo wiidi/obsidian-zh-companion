@@ -44,8 +44,9 @@
   background-color: var(--interactive-accent-hover);
 }
 
+.zh-companion-bar button.zh-companion-btn.zh-companion-is-hidden,
 .zh-companion-is-hidden {
-  display: none !important;
+  display: none;
 }
 
 .zh-companion-status {
@@ -53,44 +54,47 @@
   font-size: var(--font-ui-smaller);
 }
 
-.zh-companion-engine-select {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  height: auto !important;
+.zh-companion-bar select.zh-companion-engine-select,
+.zh-companion-market-bar select.zh-companion-engine-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: auto;
   min-height: 24px;
-  width: auto !important;
-  padding: 2px 22px 2px 10px !important;
-  border-radius: 999px !important;
-  font-size: 11px !important;
+  width: auto;
+  padding: 2px 22px 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.5;
   color: var(--text-normal);
-  background-color: var(--background-primary) !important;
-  border: 1px solid var(--background-modifier-border) !important;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 7px center !important;
-  background-size: 11px 11px !important;
-  box-shadow: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  background-size: 11px 11px;
+  box-shadow: none;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.zh-companion-engine-select:hover {
-  border-color: var(--interactive-accent) !important;
-  background-color: var(--background-primary-alt) !important;
+.zh-companion-bar select.zh-companion-engine-select:hover,
+.zh-companion-market-bar select.zh-companion-engine-select:hover {
+  border-color: var(--interactive-accent);
+  background-color: var(--background-primary-alt);
 }
 
-.zh-companion-engine-select:focus-visible {
+.zh-companion-bar select.zh-companion-engine-select:focus-visible,
+.zh-companion-market-bar select.zh-companion-engine-select:focus-visible {
   outline: none;
-  border-color: var(--interactive-accent) !important;
-  box-shadow: 0 0 0 2px var(--background-modifier-border-focus) !important;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
 }
 
-.zh-companion-engine-select--compact {
+.zh-companion-market-bar select.zh-companion-engine-select.zh-companion-engine-select--compact {
   max-width: 116px;
-  padding: 2px 20px 2px 8px !important;
-  background-position: right 5px center !important;
+  padding: 2px 20px 2px 8px;
+  background-position: right 5px center;
   text-overflow: ellipsis;
 }
 
@@ -137,8 +141,8 @@
 }
 
 /* 隐藏双语译文 */
-.zh-companion-hidden .zh-companion-trans {
-  display: none !important;
+.zh-companion-hidden .zh-companion-trans.zh-companion-trans {
+  display: none;
 }
 
 /* 社区插件市场顶栏状态条与卡片译文 */
@@ -170,6 +174,6 @@
   line-height: 1.45;
 }
 
-.zh-companion-cards-hidden .zh-companion-card-trans {
-  display: none !important;
+.zh-companion-cards-hidden .zh-companion-card-trans.zh-companion-card-trans {
+  display: none;
 }
