@@ -8,33 +8,32 @@ const PLACEHOLDER_REGEX = /(?:\[\s*\[|【\s*【)\s*CODE[_\s-]*(\d+)\s*(?:\]\s*\]
 
 export function buildTranslatedFragment(
   translatedText: string,
-  codeSnippets: string[],
-  doc: Document
+  codeSnippets: string[]
 ): DocumentFragment {
-  const fragment = doc.createDocumentFragment();
+  const fragment = createFragment();
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
   PLACEHOLDER_REGEX.lastIndex = 0;
   while ((match = PLACEHOLDER_REGEX.exec(translatedText)) !== null) {
     if (match.index > lastIndex) {
-      fragment.appendChild(doc.createTextNode(translatedText.slice(lastIndex, match.index)));
+      fragment.appendText(translatedText.slice(lastIndex, match.index));
     }
     const idx = Number.parseInt(match[1], 10);
     const snippet = codeSnippets[idx];
     if (snippet !== undefined) {
-      const codeEl = doc.createElement("code");
-      codeEl.className = "zh-companion-inline-code";
-      codeEl.textContent = snippet;
-      fragment.appendChild(codeEl);
+      fragment.createEl("code", {
+        cls: "zh-companion-inline-code",
+        text: snippet
+      });
     } else {
-      fragment.appendChild(doc.createTextNode(match[0]));
+      fragment.appendText(match[0]);
     }
     lastIndex = match.index + match[0].length;
   }
 
   if (lastIndex < translatedText.length) {
-    fragment.appendChild(doc.createTextNode(translatedText.slice(lastIndex)));
+    fragment.appendText(translatedText.slice(lastIndex));
   }
 
   return fragment;
@@ -51,11 +50,11 @@ export function renderBlockTranslation(
 
   removeExistingTranslationForBlock(block);
 
-  const doc = element.ownerDocument;
-  const transEl = doc.createElement("div");
-  transEl.setAttribute(MARKER_ATTR, TRANSLATION_ROLE);
-  transEl.className = `zh-companion-trans zh-companion-trans--${block.variant}`;
-  transEl.appendChild(buildTranslatedFragment(translatedText, block.codeSnippets, doc));
+  const transEl = createDiv({
+    cls: `zh-companion-trans zh-companion-trans--${block.variant}`,
+    attr: { [MARKER_ATTR]: TRANSLATION_ROLE }
+  });
+  transEl.appendChild(buildTranslatedFragment(translatedText, block.codeSnippets));
 
   if (block.insertMode === "before-nested-list" && block.nestedListEl?.parentElement === element) {
     element.insertBefore(transEl, block.nestedListEl);

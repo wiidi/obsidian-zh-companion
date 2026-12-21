@@ -44,6 +44,10 @@
   background-color: var(--interactive-accent-hover);
 }
 
+.zh-companion-is-hidden {
+  display: none !important;
+}
+
 .zh-companion-status {
   color: var(--text-muted);
   font-size: var(--font-ui-smaller);

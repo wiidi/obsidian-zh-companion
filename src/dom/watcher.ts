@@ -465,32 +465,31 @@ export class CompanionWatcher {
       .querySelectorAll(`[${MARKER_ATTR}="market-toolbar"]`)
       .forEach((el) => el.remove());
 
-    const doc = modalEl.ownerDocument;
-    const barEl = doc.createElement("div");
-    barEl.setAttribute(MARKER_ATTR, "market-toolbar");
-    barEl.className = "zh-companion-market-bar";
+    const barEl = createDiv({
+      cls: "zh-companion-market-bar",
+      attr: { [MARKER_ATTR]: "market-toolbar" }
+    });
 
-    const statusEl = doc.createElement("span");
-    statusEl.className = "zh-companion-status";
-    statusEl.textContent = "🌐 双语卡片";
+    const statusEl = barEl.createSpan({
+      cls: "zh-companion-status",
+      text: "🌐 双语卡片"
+    });
 
-    const actionsEl = doc.createElement("div");
-    actionsEl.className = "zh-companion-market-actions";
+    const actionsEl = barEl.createDiv({
+      cls: "zh-companion-market-actions"
+    });
 
-    const engineSelectEl = doc.createElement("select");
-    engineSelectEl.className = "zh-companion-engine-select zh-companion-engine-select--compact";
-    engineSelectEl.setAttribute("aria-label", "切换翻译引擎");
+    const engineSelectEl = actionsEl.createEl("select", {
+      cls: "zh-companion-engine-select zh-companion-engine-select--compact",
+      attr: { "aria-label": "切换翻译引擎" }
+    });
     populateEngineSelect(engineSelectEl, this.getSettings());
 
-    const toggleBtn = doc.createElement("button");
-    toggleBtn.type = "button";
-    toggleBtn.className = "zh-companion-btn";
-    toggleBtn.textContent = "隐藏译文";
-
-    actionsEl.appendChild(engineSelectEl);
-    actionsEl.appendChild(toggleBtn);
-    barEl.appendChild(statusEl);
-    barEl.appendChild(actionsEl);
+    const toggleBtn = actionsEl.createEl("button", {
+      cls: "zh-companion-btn",
+      text: "隐藏译文",
+      attr: { type: "button" }
+    });
 
     const summaryEl = modalEl.querySelector<HTMLElement>(".community-modal-search-summary");
     const controlsEl = modalEl.querySelector<HTMLElement>(".community-modal-controls");
@@ -528,7 +527,7 @@ export class CompanionWatcher {
       modalEl.querySelector<HTMLElement>(".community-modal-search-results-wrapper") ?? null;
 
     const IntersectionObserverCtor =
-      doc.defaultView?.IntersectionObserver ??
+      modalEl.ownerDocument.defaultView?.IntersectionObserver ??
       (typeof IntersectionObserver !== "undefined" ? IntersectionObserver : undefined);
 
     if (typeof IntersectionObserverCtor !== "undefined") {
@@ -652,7 +651,6 @@ export class CompanionWatcher {
     market.statusEl.textContent = `🌐 正在翻译卡片 (${batch.length})...`;
 
     try {
-      const doc = market.modalEl.ownerDocument;
       await this.manager.translateAll(
         batch.map((b) => b.text),
         {
@@ -668,11 +666,11 @@ export class CompanionWatcher {
             item.el
               .querySelectorAll(`[${MARKER_ATTR}="card-translation"]`)
               .forEach((n) => n.remove());
-            const div = doc.createElement("div");
-            div.setAttribute(MARKER_ATTR, "card-translation");
-            div.className = "zh-companion-card-trans";
-            div.textContent = translated;
-            item.el.appendChild(div);
+            item.el.createDiv({
+              cls: "zh-companion-card-trans",
+              attr: { [MARKER_ATTR]: "card-translation" },
+              text: translated
+            });
             market.translatedCount++;
           }
         }
@@ -733,52 +731,41 @@ export class CompanionWatcher {
     rootEl: HTMLElement,
     fingerprint: string
   ): SurfaceState {
-    const doc = rootEl.ownerDocument;
-    const toolbarEl = doc.createElement("div");
-    toolbarEl.setAttribute(MARKER_ATTR, "toolbar");
-    toolbarEl.className = `zh-companion-bar zh-companion-bar--${kind}`;
+    const toolbarEl = createDiv({
+      cls: `zh-companion-bar zh-companion-bar--${kind}`,
+      attr: { [MARKER_ATTR]: "toolbar" }
+    });
 
-    const leftGroup = doc.createElement("div");
-    leftGroup.className = "zh-companion-bar-left";
+    const leftGroup = toolbarEl.createDiv({ cls: "zh-companion-bar-left" });
 
-    const translateBtn = doc.createElement("button");
-    translateBtn.type = "button";
-    translateBtn.className = "zh-companion-btn zh-companion-btn--primary";
-    translateBtn.textContent = "🌐 翻译为中文";
+    const translateBtn = leftGroup.createEl("button", {
+      cls: "zh-companion-btn zh-companion-btn--primary",
+      text: "🌐 翻译为中文",
+      attr: { type: "button" }
+    });
 
-    const toggleBtn = doc.createElement("button");
-    toggleBtn.type = "button";
-    toggleBtn.className = "zh-companion-btn";
-    toggleBtn.textContent = "隐藏中文译文";
-    toggleBtn.style.display = "none";
+    const toggleBtn = leftGroup.createEl("button", {
+      cls: "zh-companion-btn zh-companion-is-hidden",
+      text: "隐藏中文译文",
+      attr: { type: "button" }
+    });
 
-    const retranslateBtn = doc.createElement("button");
-    retranslateBtn.type = "button";
-    retranslateBtn.className = "zh-companion-btn";
-    retranslateBtn.textContent = "重译";
-    retranslateBtn.title = "忽略缓存重新翻译当前内容";
-    retranslateBtn.style.display = "none";
+    const retranslateBtn = leftGroup.createEl("button", {
+      cls: "zh-companion-btn zh-companion-is-hidden",
+      text: "重译",
+      title: "忽略缓存重新翻译当前内容",
+      attr: { type: "button" }
+    });
 
-    leftGroup.appendChild(translateBtn);
-    leftGroup.appendChild(toggleBtn);
-    leftGroup.appendChild(retranslateBtn);
+    const rightGroup = toolbarEl.createDiv({ cls: "zh-companion-bar-right" });
 
-    const rightGroup = doc.createElement("div");
-    rightGroup.className = "zh-companion-bar-right";
+    const statusEl = rightGroup.createSpan({ cls: "zh-companion-status" });
 
-    const statusEl = doc.createElement("span");
-    statusEl.className = "zh-companion-status";
-
-    const engineSelectEl = doc.createElement("select");
-    engineSelectEl.className = "zh-companion-engine-select";
-    engineSelectEl.setAttribute("aria-label", "切换翻译引擎");
+    const engineSelectEl = rightGroup.createEl("select", {
+      cls: "zh-companion-engine-select",
+      attr: { "aria-label": "切换翻译引擎" }
+    });
     populateEngineSelect(engineSelectEl, this.getSettings());
-
-    rightGroup.appendChild(statusEl);
-    rightGroup.appendChild(engineSelectEl);
-
-    toolbarEl.appendChild(leftGroup);
-    toolbarEl.appendChild(rightGroup);
 
     const state: SurfaceState = {
       kind,
@@ -936,25 +923,25 @@ export class CompanionWatcher {
 
   private updateToolbarUI(state: SurfaceState): void {
     if (state.translating) {
-      state.translateBtn.style.display = "";
+      state.translateBtn.classList.remove("zh-companion-is-hidden");
       state.translateBtn.textContent = "停止翻译";
-      state.toggleBtn.style.display = "none";
-      state.retranslateBtn.style.display = "none";
+      state.toggleBtn.classList.add("zh-companion-is-hidden");
+      state.retranslateBtn.classList.add("zh-companion-is-hidden");
       return;
     }
 
     if (state.translated) {
-      state.translateBtn.style.display = "none";
-      state.toggleBtn.style.display = "";
-      state.retranslateBtn.style.display = "";
+      state.translateBtn.classList.add("zh-companion-is-hidden");
+      state.toggleBtn.classList.remove("zh-companion-is-hidden");
+      state.retranslateBtn.classList.remove("zh-companion-is-hidden");
       state.toggleBtn.textContent = isTranslationsHidden(state.rootEl)
         ? "显示中文译文"
         : "隐藏中文译文";
     } else {
-      state.translateBtn.style.display = "";
+      state.translateBtn.classList.remove("zh-companion-is-hidden");
       state.translateBtn.textContent = "🌐 翻译为中文";
-      state.toggleBtn.style.display = "none";
-      state.retranslateBtn.style.display = "none";
+      state.toggleBtn.classList.add("zh-companion-is-hidden");
+      state.retranslateBtn.classList.add("zh-companion-is-hidden");
     }
   }
 
@@ -1038,12 +1025,14 @@ function isAbortError(err: unknown): boolean {
 }
 
 function getActiveDocument(): Document | null {
-  const g = globalThis as { activeDocument?: Document; activeWindow?: Window };
-  if (g.activeDocument) {
-    return g.activeDocument;
+  if (typeof activeDocument !== "undefined" && activeDocument) {
+    return activeDocument;
   }
-  if (g.activeWindow?.document) {
-    return g.activeWindow.document;
+  if (window.activeDocument) {
+    return window.activeDocument;
+  }
+  if (window.activeWindow?.document) {
+    return window.activeWindow.document;
   }
   return null;
 }
@@ -1080,7 +1069,6 @@ function populateEngineSelect(selectEl: HTMLSelectElement, settings: PluginSetti
     { value: "openai", label: aiLabel }
   ];
 
-  const doc = selectEl.ownerDocument;
   const needsRebuild =
     selectEl.options.length !== options.length ||
     options.some(
@@ -1092,10 +1080,10 @@ function populateEngineSelect(selectEl: HTMLSelectElement, settings: PluginSetti
   if (needsRebuild) {
     selectEl.replaceChildren();
     for (const opt of options) {
-      const optionEl = doc.createElement("option");
-      optionEl.value = opt.value;
-      optionEl.textContent = opt.label;
-      selectEl.appendChild(optionEl);
+      selectEl.createEl("option", {
+        value: opt.value,
+        text: opt.label
+      });
     }
   }
 

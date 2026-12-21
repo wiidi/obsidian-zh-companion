@@ -43,7 +43,7 @@ export class GoogleFreeProvider implements TranslatorProvider {
     if (res.status < 200 || res.status >= 300) {
       throw new Error(`Google 翻译请求失败 (HTTP ${res.status})`);
     }
-    const data = (res.json ?? safeJsonParse(res.text)) as unknown;
+    const data = res.json ?? safeJsonParse(res.text);
     if (!Array.isArray(data) || !Array.isArray(data[0])) {
       throw new Error("Google 翻译返回格式异常");
     }

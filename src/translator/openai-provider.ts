@@ -175,14 +175,14 @@ export function parseStringArray(raw: string): string[] | null {
 
 function extractArray(value: unknown): string[] | null {
   if (Array.isArray(value) && value.every((x) => typeof x === "string")) {
-    return value as string[];
+    return value;
   }
   if (value && typeof value === "object") {
     const obj = value as Record<string, unknown>;
     for (const key of ["translations", "results", "data", "items"]) {
       const candidate = obj[key];
       if (Array.isArray(candidate) && candidate.every((x) => typeof x === "string")) {
-        return candidate as string[];
+        return candidate;
       }
     }
   }

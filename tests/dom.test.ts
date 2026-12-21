@@ -81,11 +81,7 @@ describe("extractTranslatableBlocks & renderBlockTranslation", () => {
   });
 
   it("handles full-width bracket variations when restoring placeholders", () => {
-    const frag = buildTranslatedFragment(
-      "请运行 【【 CODE_0 】】 来启用功能",
-      ["npm run build"],
-      document
-    );
+    const frag = buildTranslatedFragment("请运行 【【 CODE_0 】】 来启用功能", ["npm run build"]);
     const wrap = document.createElement("div");
     wrap.appendChild(frag);
     expect(wrap.querySelector("code")?.textContent).toBe("npm run build");
