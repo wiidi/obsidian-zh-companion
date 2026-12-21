@@ -1,0 +1,171 @@
+/* ZH Companion — 沉浸式双语对照样式（全面适配 Obsidian 亮色与暗色主题） */
+
+.zh-companion-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0 0 14px 0;
+  border-radius: 8px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+}
+
+.zh-companion-bar--plugin-details {
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.zh-companion-bar-left,
+.zh-companion-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zh-companion-btn {
+  padding: 4px 10px;
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.zh-companion-btn--primary {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.zh-companion-btn--primary:hover {
+  background-color: var(--interactive-accent-hover);
+}
+
+.zh-companion-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.zh-companion-engine-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  height: auto !important;
+  min-height: 24px;
+  width: auto !important;
+  padding: 2px 22px 2px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-normal);
+  background-color: var(--background-primary) !important;
+  border: 1px solid var(--background-modifier-border) !important;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 7px center !important;
+  background-size: 11px 11px !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.zh-companion-engine-select:hover {
+  border-color: var(--interactive-accent) !important;
+  background-color: var(--background-primary-alt) !important;
+}
+
+.zh-companion-engine-select:focus-visible {
+  outline: none;
+  border-color: var(--interactive-accent) !important;
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus) !important;
+}
+
+.zh-companion-engine-select--compact {
+  max-width: 116px;
+  padding: 2px 20px 2px 8px !important;
+  background-position: right 5px center !important;
+  text-overflow: ellipsis;
+}
+
+/* 沉浸式双语译文块 */
+.zh-companion-trans {
+  display: block;
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.65;
+  padding-left: 10px;
+  border-left: 2px solid var(--interactive-accent);
+  word-break: break-word;
+}
+
+.zh-companion-trans--paragraph {
+  margin: -6px 0 14px 0;
+  font-size: 0.94em;
+}
+
+.zh-companion-trans--heading {
+  margin: -4px 0 12px 0;
+  font-size: 0.92em;
+  color: var(--text-accent);
+  opacity: 0.9;
+}
+
+.zh-companion-trans--list-item {
+  margin: 4px 0 6px 0;
+  font-size: 0.93em;
+}
+
+.zh-companion-trans--compact {
+  margin-top: 5px;
+  font-size: 0.92em;
+}
+
+.zh-companion-inline-code {
+  font-family: var(--font-monospace);
+  font-size: 0.88em;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background-color: var(--code-background);
+  color: var(--code-normal);
+}
+
+/* 隐藏双语译文 */
+.zh-companion-hidden .zh-companion-trans {
+  display: none !important;
+}
+
+/* 社区插件市场顶栏状态条与卡片译文 */
+.zh-companion-market-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 12px;
+  margin: 0 0 4px 0;
+  border-top: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  font-size: var(--font-ui-smaller);
+}
+
+.zh-companion-market-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zh-companion-card-trans {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+.zh-companion-cards-hidden .zh-companion-card-trans {
+  display: none !important;
+}

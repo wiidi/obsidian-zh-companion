@@ -1,0 +1,26 @@
+{
+  "name": "obsidian-zh-companion",
+  "version": "1.0.0",
+  "description": "Bilingual Chinese translator for Obsidian Release Notes and Community Plugins.",
+  "author": "wiidi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wiidi/obsidian-zh-companion.git"
+  },
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "test": "vitest run",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "obsidian": "latest",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
